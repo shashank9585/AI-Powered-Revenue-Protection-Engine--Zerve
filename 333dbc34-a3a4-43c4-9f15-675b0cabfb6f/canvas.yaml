@@ -1,0 +1,327 @@
+id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+name: RevGuard AI.
+project_id: 3a985e66-f5e6-43c3-8b03-dd5637403e13
+global_imports: []
+python_global_imports: ''
+r_global_imports: ''
+requirements: []
+linux_packages: []
+environment_variables: []
+is_public: true
+organization_id: 2bd8f7ed-b04c-4571-bb22-e56a80927c22
+layers:
+- blocks:
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Generates hyper-personalized win-back emails for at-risk customers
+      using GenAI, tailoring tone and retention offers (VIP calls, credits) based
+      on churn risk profiles
+    height: 1000
+    id: 2ea2eccd-8a84-4d9e-8809-5cb57a3ced1b
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: personalized_winback_email_generator
+    parent_id: null
+    properties:
+      all_blocks_context_in_prompt: false
+      id: null
+      inputModalities: null
+      max_tokens: 4096
+      model: google.gemma-3-4b-it
+      modelId: null
+      modelName: null
+      modelType: null
+      model_input_image:
+        image: ''
+      outputModalities: null
+      output_variable: output
+      provider: bedrock
+      region: eu-west-1
+      system_prompt: null
+      temperature: 0.5
+    status: 3
+    type: 9
+    variables: null
+    width: 1600
+    x: 0
+    y: 2000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Trains gradient boosting model to predict customer churn with 100%
+      ROC-AUC; identifies top risk drivers and segments high-value customers for retention
+    height: 1000
+    id: 4a08396c-d328-4d0a-843b-5498e78d6ce7
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: train_xgboost_churn
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 1000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Identifies top 30 at-risk customers and assigns retention priority
+      tiers (VIP, Hidden VIP, Frustrated Fan) using spend, engagement, and friction
+      scores
+    height: 1000
+    id: 7e97beda-dac8-4a46-aa60-3f9943c62276
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: top_vip_recovery
+    parent_id: null
+    properties:
+      input_dataframe: true
+      output_variable: df2
+    status: 3
+    type: 3
+    variables: null
+    width: 1600
+    x: 0
+    y: 2000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: 'Loads CSV customer data and creates engineered churn-prediction
+      features: spend intensity, friction ratio, engagement score, churn risk'
+    height: 1000
+    id: 9785aafd-ebcb-461a-aea6-6bfb38566218
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: load_csv_data
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 2000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Selects customer risk and engagement features, filters for positive
+      spend, orders by total revenue
+    height: 1000
+    id: 982156e8-23ac-4f53-824f-3aeaea040e83
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: standardize_d2c_enterprise
+    parent_id: null
+    properties:
+      input_dataframe: true
+      output_variable: df
+    status: 3
+    type: 3
+    variables: null
+    width: 1600
+    x: 0
+    y: 2000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Calculates customer tenure in days, one-hot encodes customer segments
+      (New/Regular/VIP), and prepares final feature set for ML model training
+    height: 1000
+    id: 9ab1a34e-60a3-4079-be38-a1cc3d9494fc
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: feature_engineering
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 500
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings: null
+    description: ''
+    height: 1000
+    id: c7aa6b89-6d99-4222-8c33-15858ac72825
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: input_block
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 17
+    variables: null
+    width: 1600
+    x: 0
+    y: 2000
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Scores customers by churn risk, segments into retention strategies,
+      quantifies revenue impact with ROI projections
+    height: 1000
+    id: c846a30f-e1b0-48dd-a4f5-18dc60537ab5
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: churn_risk_segmentation
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 1500
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Generates executive-ready strategic justifications for top 3 at-risk
+      VIP accounts, analyzing revenue impact and retention levers for CFO approval
+    height: 1000
+    id: ce546545-c8a1-4fb7-b855-f991aa54f38b
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: revenue_risk_audit
+    parent_id: null
+    properties:
+      all_blocks_context_in_prompt: false
+      id: null
+      inputModalities: null
+      max_tokens: 4096
+      model: nvidia.nemotron-nano-12b-v2
+      modelId: null
+      modelName: null
+      modelType: null
+      model_input_image: null
+      outputModalities: null
+      output_variable: output1
+      provider: bedrock
+      region: eu-west-1
+      system_prompt: null
+      temperature: 0.5
+    status: 3
+    type: 9
+    variables: null
+    width: 1600
+    x: 0
+    y: 1500
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Calculates revenue-at-risk KPIs from standardized customer data and
+      reports strategic metrics for high-churn accounts
+    height: 1000
+    id: d815ad84-4f8e-4179-bc05-94f3cb8e52b2
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: revenue_risk_analysis
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 1500
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: Formats AI retention strategies into executive dashboard with top
+      3 VIP targets and personalized intervention plans
+    height: 1000
+    id: ea4b1f77-e838-40d9-9bcd-5e20660f7c70
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: clean_ai_output
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 2500
+  - auto_size: false
+    canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    compute_settings:
+      compute_environment_type: 1
+    description: 'Creates three interactive dashboards visualizing churn risk by customer
+      value: scatter plot of revenue vs. risk score, sunburst chart of at-risk revenue
+      by action type, and bar chart ranking top 10 high-value accounts for retention
+      targeting.'
+    height: 1000
+    id: ef8a0520-4477-4c10-a42e-2d170347441a
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    name: churn_risk_dashboard
+    parent_id: null
+    properties: {}
+    status: 3
+    type: 1
+    variables: null
+    width: 1600
+    x: 0
+    y: 1500
+  canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+  edges:
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 1c21aeac-1bf0-4cf3-ae62-05e29a977821
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: ef8a0520-4477-4c10-a42e-2d170347441a
+    target: ce546545-c8a1-4fb7-b855-f991aa54f38b
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 302e33f4-dbb0-4093-afec-e08837247a92
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: c7aa6b89-6d99-4222-8c33-15858ac72825
+    target: 9785aafd-ebcb-461a-aea6-6bfb38566218
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 3cd6dbd4-287d-4abd-93ac-0e213145f5d2
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 7e97beda-dac8-4a46-aa60-3f9943c62276
+    target: 9ab1a34e-60a3-4079-be38-a1cc3d9494fc
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 504a785b-2aa8-4cff-b077-9fc8aacd6a30
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: d815ad84-4f8e-4179-bc05-94f3cb8e52b2
+    target: 7e97beda-dac8-4a46-aa60-3f9943c62276
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 5b93c72f-0130-4519-b05a-bf3b0ab7a84f
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 4a08396c-d328-4d0a-843b-5498e78d6ce7
+    target: c846a30f-e1b0-48dd-a4f5-18dc60537ab5
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 600196bf-7391-48ad-ba8d-ba7f2ea2f8b6
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 982156e8-23ac-4f53-824f-3aeaea040e83
+    target: d815ad84-4f8e-4179-bc05-94f3cb8e52b2
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 7103f606-b8f3-4e24-83f9-a4d89e0d3b7d
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: ce546545-c8a1-4fb7-b855-f991aa54f38b
+    target: 2ea2eccd-8a84-4d9e-8809-5cb57a3ced1b
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: 811c2540-f0de-48a8-962e-5da19698a15a
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 2ea2eccd-8a84-4d9e-8809-5cb57a3ced1b
+    target: ea4b1f77-e838-40d9-9bcd-5e20660f7c70
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: a9d08237-bd88-444f-ad21-99eb9c1f348c
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 9785aafd-ebcb-461a-aea6-6bfb38566218
+    target: 982156e8-23ac-4f53-824f-3aeaea040e83
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: b2bdfb62-364b-42fb-8dba-a3e7f1c9558a
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: 9ab1a34e-60a3-4079-be38-a1cc3d9494fc
+    target: 4a08396c-d328-4d0a-843b-5498e78d6ce7
+  - canvas_id: 333dbc34-a3a4-43c4-9f15-675b0cabfb6f
+    id: ba93031a-55d6-45ab-ad12-d35d93559ed0
+    layer_id: ebedb30a-9bba-4cac-88f4-fe1912856381
+    source: c846a30f-e1b0-48dd-a4f5-18dc60537ab5
+    target: ef8a0520-4477-4c10-a42e-2d170347441a
+  id: ebedb30a-9bba-4cac-88f4-fe1912856381
+  name: Development
+  type: 1
+assets: []
