@@ -1,143 +1,212 @@
-# AI-Powered-Revenue-Protection-Engine--Zerve
-
 # 🧠 AI-Powered Revenue Protection Engine
 
-An end-to-end revenue intelligence system designed to identify, prioritize, and recover high-value at-risk customers in D2C businesses.
+An end-to-end revenue intelligence system that helps Direct-to-Consumer (D2C) businesses identify, prioritize, and recover high-value customers at risk of churn by combining machine learning, SQL analytics, and AI-driven business intelligence.
 
 ---
 
 ## 🚨 Problem
 
-Traditional churn models focus only on *who will leave*, without considering **financial impact**.
+Traditional churn prediction models focus only on **who is likely to leave**, without considering the financial impact of losing each customer.
 
-This leads to:
-- Wasted retention efforts on low-value users  
-- Missed high-value (VIP) churn risks  
-- Lack of actionable business strategy  
+This often leads to:
+
+- Retention efforts spent on low-value customers
+- High-value (VIP) customers slipping through unnoticed
+- Limited business context for decision-making
+- Poor prioritization of retention budgets
 
 ---
 
 ## 💡 Solution
 
-Built a full-stack data + AI pipeline that:
+This project combines data engineering, SQL analytics, machine learning, and Generative AI into a single revenue intelligence workflow that:
 
-- Predicts churn probability  
-- Calculates **value at risk (revenue impact)**  
-- Segments customers into business personas  
-- Recommends targeted retention strategies  
-- Simulates ROI for decision-making  
-- Generates AI-powered communication for execution  
-
----
-
-## 🧩 System Architecture
-
-### 1. Data & Feature Engineering
-- Created behavioral signals:
-  - Spend Intensity  
-  - Friction Ratio  
-  - Engagement Score  
-- Transformed raw customer data into business insights  
+- Predicts customer churn probability
+- Estimates potential revenue at risk
+- Identifies high-value customer segments
+- Prioritizes customers based on business impact
+- Recommends personalized retention strategies
+- Simulates ROI before executing campaigns
+- Generates AI-assisted communication for customer recovery
 
 ---
 
-### 2. SQL-Based Segmentation
-- Filtered active revenue users  
-- Built personas:
-  - VIP At Risk  
-  - Hidden VIP  
-  - Frustrated Users  
+# 🏗️ System Architecture
+
+### 1. Data Processing & Feature Engineering
+
+Customer transaction and behavioral data are transformed into meaningful business signals, including:
+
+- Spend Intensity
+- Engagement Score
+- Friction Ratio
+- Purchase Behavior Features
+
+These engineered features improve model performance while providing interpretable business insights.
 
 ---
 
-### 3. Machine Learning Model
-- Model: Gradient Boosting Classifier  
-- Goal: Predict churn probability  
-- Optimized for **Recall** to capture high-value churn  
+### 2. SQL-Based Customer Intelligence
+
+Advanced SQL pipelines segment customers into actionable business personas, including:
+
+- VIP At Risk
+- Hidden VIP
+- Frustrated Customers
+- Active Revenue Users
+
+These segments enable targeted retention strategies instead of generic campaigns.
+
+---
+
+### 3. Machine Learning Pipeline
+
+A Gradient Boosting-based churn prediction model estimates customer churn probability.
+
+Model objectives:
+
+- Maximize Recall for valuable customers
+- Detect churn earlier
+- Reduce false negatives
+- Support revenue-first decision making
 
 ---
 
 ### 4. Revenue Intelligence Layer
-- Computed:
-  - Risk Score  
-  - Value at Risk = Spend × Risk  
-- Prioritized customers based on financial impact  
+
+Instead of ranking customers only by churn probability, the engine calculates business impact.
+
+Key metrics include:
+
+- Risk Score
+- Revenue at Risk
+- Customer Priority Score
+
+Formula:
+
+**Revenue at Risk = Customer Spend × Churn Probability**
+
+This allows businesses to focus on customers whose loss would have the greatest financial impact.
 
 ---
 
-### 5. Decision Engine
-Mapped predictions to actions:
+### 5. Decision Intelligence Engine
 
-- High Risk + High Value → VIP Outreach  
-- Medium Risk → Retention Campaigns  
-- High Friction → Support Escalation  
+Business rules automatically convert model predictions into recommended actions.
+
+Examples include:
+
+- High Risk + High Value → Dedicated VIP Outreach
+- Medium Risk → Personalized Retention Campaign
+- High Friction → Customer Support Escalation
+- Low Risk → Monitor
 
 ---
 
 ### 6. ROI Simulation
-- Estimated recovery potential  
-- Budget allocation (~2%)  
-- ROI projection for business decisions  
+
+Before launching campaigns, the system estimates:
+
+- Recovery Potential
+- Estimated Campaign Cost
+- Expected ROI
+- Budget Allocation
+
+This enables data-driven investment decisions for retention teams.
 
 ---
 
 ### 7. Visualization Layer
-- Risk vs Spend analysis ("Whale Detection")  
-- Strategy breakdown dashboards  
-- VIP rescue targeting  
+
+Interactive dashboards highlight:
+
+- Revenue vs Risk Analysis
+- Whale Detection
+- Customer Segmentation
+- Retention Strategy Distribution
+- Revenue Opportunity Breakdown
 
 ---
 
 ### 8. GenAI Integration
-- Generated:
-  - Strategic justifications (for leadership)  
-  - Personalized win-back messages  
+
+Generative AI assists business teams by producing:
+
+- Executive strategy summaries
+- Customer-specific win-back messages
+- Business justifications
+- Retention recommendations
 
 ---
 
-## ⚙️ Tech Stack
+# 📂 Modular Codebase Architecture
 
-- Python (Pandas, NumPy, Scikit-learn)  
-- SQL  
-- Zerve AI Platform  
-- Generative AI (LLM – Gemma)  
-- Data Visualization  
+This repository contains the exported, modular code from the Zerve AI workflow platform, organized within the **`src/`** directory.
 
----
+| Module | Description |
+|---------|-------------|
+| 📊 **src/load_csv_data.py** | Loads and validates customer datasets for downstream processing. |
+| 📊 **src/feature_engineering.py** | Creates behavioral features including Spend Intensity, Engagement Score, and Friction Ratio. |
+| 🗄️ **src/standardize_d2c_enterprise.sql** | Cleans and standardizes enterprise customer data for analysis. |
+| 🗄️ **src/top_vip_recovery.sql** | Performs advanced SQL segmentation to identify VIP customers and prioritize recovery opportunities. |
+| 🤖 **src/train_xgboost_churn.py** | Trains the XGBoost churn prediction model with custom threshold tuning and performance optimization. |
 
-## 📊 Key Outcomes
-
-- Revenue monitored: **$10.6M**  
-- ROI potential: **~49x**  
-- Built a complete pipeline from data → prediction → action  
+The modular architecture mirrors the original Zerve workflow, making each stage of the pipeline independently understandable, reusable, and easier to maintain.
 
 ---
 
-## 🚀 Status
+# ⚙️ Technology Stack
 
-- Hackathon Prototype (Zerve AI Hackathon)  
-- Workflow deployed on Zerve platform  
-
----
-
-## 📌 Note
-
-Due to platform constraints, the full pipeline is hosted on Zerve and not fully exportable here.  
-This repository documents the architecture, logic, and approach behind the system.
-
----
-
-## 🔭 Future Improvements
-
-- Customer clustering (unsupervised learning)  
-- Model explainability (SHAP)  
-- Real-time streaming pipeline  
-- Adaptive decision engine (Reinforcement Learning)  
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- XGBoost
+- SQL
+- Zerve AI Platform
+- Generative AI (Gemma)
+- Data Visualization
 
 ---
 
-## 🤝 Acknowledgements
+# 📊 Key Results
 
-Built during the Zerve AI Hackathon using the Zerve unified data + AI workflow platform.
+- **$10.6M** Revenue Monitored
+- **49× Estimated ROI Potential**
+- End-to-End Revenue Intelligence Pipeline
+- AI-Assisted Customer Retention Strategy Generation
+- Business-Driven Customer Prioritization
 
 ---
+
+# 🚀 Project Status
+
+- ✅ Built during the **Zerve AI Hackathon**
+- ✅ Workflow successfully deployed on the Zerve AI Platform
+- ✅ Modular source code exported for public reference
+- ✅ Documentation available for architecture and implementation
+
+---
+
+# 📌 Note
+
+Due to current platform export limitations, only the modular components of the workflow are included in this repository.
+
+The original end-to-end pipeline—including orchestration, execution flow, and visual workflow—is hosted on the Zerve AI platform. This repository focuses on documenting the underlying architecture, exported source modules, and implementation approach.
+
+---
+
+# 🔭 Future Improvements
+
+- SHAP-based model explainability
+- Real-time streaming data pipeline
+- Customer clustering using unsupervised learning
+- Reinforcement Learning-based decision engine
+- Automated campaign orchestration
+- Continuous model retraining
+
+---
+
+# 🤝 Acknowledgements
+
+Built during the **Zerve AI Hackathon** using the **Zerve AI Platform**, bringing together data engineering, SQL analytics, machine learning, and Generative AI into a unified revenue intelligence workflow.
